@@ -1,14 +1,14 @@
 [
   {
-    "codice": "PRJ-03 // SLOT LIBERO",
-    "titolo": "Non ancora aggiunto",
-    "descrizione": "Progetto in fase di caricamento nell'archivio digitale Automatech.",
+    "codice": "IMBALLO",
+    "titolo": "Imballatrice semovente per profili di alluminio",
+    "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
     "media": "Robotech.mp4",
     "tipoMedia": "video",
+    "aggiornatoIl": 1796033643296,
+    "blocchi": [],
     "tecnologie": [
-      "PLC",
-      "HMI",
-      "Automazione"
+      "PLC Siemens- HMI weintek"
     ]
   },
   {
