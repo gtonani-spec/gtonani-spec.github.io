@@ -2,10 +2,10 @@
   {
     "codice": "IMBALLO",
     "titolo": "Imballatrice semovente per profilati metallici",
-    "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
+    "descrizione": "-",
     "media": "proj_1796038432680.mp4",
     "tipoMedia": "video",
-    "aggiornatoIl": 1796038446972,
+    "aggiornatoIl": 1796040070071,
     "blocchi": [],
     "tecnologie": [
       "PLC Siemens- HMI weintek"
