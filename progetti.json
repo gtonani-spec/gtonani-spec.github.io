@@ -12,16 +12,15 @@
     ]
   },
   {
-    "codice": "PRJ-03 // AUTOMAZIONE",
-    "titolo": "Non ancora aggiunto",
+    "codice": "TRASFERIMENTO",
+    "titolo": "Navetta trasferimento pacchi",
     "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
-    "media": "videoTest.mp4",
+    "media": "proj_1796287951973.mp4",
     "tipoMedia": "video",
-    "aggiornatoIl": 1795440689738,
+    "aggiornatoIl": 1796287964859,
     "blocchi": [],
     "tecnologie": [
-      "Automazione",
-      "PLC"
+      "PLC Siemens - HMI Siemens"
     ]
   },
   {
