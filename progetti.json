@@ -13,11 +13,11 @@
   },
   {
     "codice": "TRASFERIMENTO",
-    "titolo": "Navetta trasferimento pacchi",
+    "titolo": "Linea per trasferimento pacchi",
     "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
     "media": "proj_1796287951973.mp4",
     "tipoMedia": "video",
-    "aggiornatoIl": 1796287964859,
+    "aggiornatoIl": 1796294106825,
     "blocchi": [],
     "tecnologie": [
       "PLC Siemens - HMI Siemens"
