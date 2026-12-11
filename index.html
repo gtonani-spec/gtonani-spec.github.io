@@ -1236,218 +1236,75 @@
         </div>
     </div>
 
-
-   <!-- STILE PLC STUDIO PULITO -->
-<!-- STILE PLC STUDIO PULITO -->
-<link href="https://googleapis.com" rel="stylesheet">
-
-<style>
-  .plc-section-wrapper { max-width: 1200px; margin: 3.5rem auto; padding: 0 1.5rem; font-family: 'Segoe UI', sans-serif; }
-  .plc-net-box { background: #fff; border: 1px solid #b8c2ce; box-shadow: 0 12px 30px rgba(15,23,42,0.08); margin-bottom: 3.5rem; border-radius: 4px; overflow: hidden; scroll-margin-top: 100px; }
-  .plc-net-header { background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%); border-bottom: 1px solid #94a3b8; padding: 10px 18px; display: flex; align-items: center; font-weight: 700; color: #0f172a; font-size: 1.05rem; }
-  .plc-net-comment { background: #f8fafc; padding: 6px 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #15803d; border-bottom: 1px dashed #cbd5e1; }
-  .plc-circuit-area { padding: 26px 22px 34px 22px; position: relative; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; }
-  
-  /* BUS CONTINUO SENZA INTERRUZIONI */
-  .plc-rung-start { display: flex; align-items: center; margin-bottom: 22px; position: relative; }
-  .plc-rail-dot { width: 4px; height: 26px; background: #00b050; box-shadow: 0 0 8px rgba(0,176,80,0.5); flex-shrink: 0; }
-  .plc-bus-track { flex: 1; height: 3px; background: #cbd5e1; position: relative; }
-  .plc-bus-active { position: absolute; top: 0; left: 0; height: 100%; width: 31px; background: #00b050; box-shadow: 0 0 10px rgba(0,176,80,0.7); transition: width 0.45s cubic-bezier(0.25,1,0.5,1); overflow: hidden; }
-  .plc-bus-active::after { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, #a7f3d0, #fff, transparent); animation: signalPulse 1.6s linear infinite; }
-  @keyframes signalPulse { 0% { left: -40%; } 100% { left: 100%; } }
-  
-  .plc-fb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; perspective: 1000px; }
-  .plc-fb-card { background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 3px; position: relative; transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease; transform-style: preserve-3d; display: flex; flex-direction: column; cursor: pointer; }
-  
-  /* STELO VERTICALE UNITI AL MILLIMETRO AL BUS (22px + 11.5px centro = 33.5px) */
-  .plc-fb-card::before { content: ""; position: absolute; top: -35px; left: 28px; width: 3px; height: 35px; background: #cbd5e1; transition: background 0.3s ease, box-shadow 0.3s ease; z-index: 1; }
-  .plc-fb-card.is-energized::after { content: ""; position: absolute; top: -35px; left: 27px; width: 5px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #00ff73; animation: dropPulse 0.9s infinite linear; z-index: 2; }
-  @keyframes dropPulse { 0% { top: -35px; opacity: 1; } 100% { top: -2px; opacity: 0; } }
-  
-  .plc-fb-card.is-energized { border-color: #00b050; box-shadow: 0 16px 32px rgba(0,176,80,0.16), 0 0 0 1.5px #00b050; transform: translateY(-4px) rotateX(2deg); }
-  .plc-fb-card.is-energized::before { background: #00b050; box-shadow: 0 0 10px rgba(0,176,80,0.7); }
-  
-  .plc-fb-head { background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%); border-bottom: 1.5px solid #64748b; padding: 11px 14px; text-align: center; font-family: 'Segoe UI', sans-serif; font-size: 1.08rem; font-weight: 700; color: #1e293b; transition: all 0.3s ease; }
-  .plc-fb-card.is-energized .plc-fb-head { background: linear-gradient(180deg, #9ec5eb 0%, #6ba5e7 100%); border-bottom-color: #3b82f6; color: #0f172a; }
-  
-  .plc-fb-body { padding: 22px 20px; background: #fff; flex: 1; display: flex; align-items: center; }
-  .plc-fb-body p { font-size: 0.96rem; color: #475569; line-height: 1.6; margin: 0; }
-  @media (max-width: 900px) { .plc-fb-grid { grid-template-columns: 1fr; } .plc-fb-card::before, .plc-fb-card::after, .plc-rung-start { display: none; } }
-
-
-/* Sfondo nero assoluto coordinato all'immagine */
-/* Sfondo nero assoluto */
-#automatech-preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: #000000; /* Nero puro per nascondere del tutto lo sfondo dell'immagine */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 99999;
-  transition: opacity 0.7s ease, visibility 0.7s ease;
-}
-
-#automatech-preloader.fade-out {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Solo la "A" appare e scompare senza bordi */
-.robot-pulse {
-  width: 220px;
-  height: auto;
-  /* Aumenta il contrasto per rendere nero puro lo sfondo grigio dell'immagine */
-  filter: contrast(140%) brightness(105%);
-  mix-blend-mode: lighten;
-  animation: ferrariBlink 1.3s infinite ease-in-out;
-}
-
-@keyframes ferrariBlink {
-  0%, 100% {
-    opacity: 0.1;
-    transform: scale(0.97);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-}
-
-
-
-
-
-</style>
-
-<div class="plc-section-wrapper">
-  <!-- NETWORK 1: SERVIZI -->
-  <section id="servizi" class="plc-net-box" data-network="services">
-    <div class="plc-net-header">
-      <span>▼ Network 1: SERVIZI</span>
-    </div>
-    <div class="plc-net-comment">// Soluzioni chiavi in mano per l'automazione e il revamping industriale</div>
+<!-- Vetrina a scorrimento orizzontale stile Ferrari -->
+<section id="ferrari-horizontal-section">
+  <div class="sticky-viewport">
     
-    <div class="plc-circuit-area">
-      <div class="plc-rung-start">
-        <div class="plc-rail-dot"></div>
-        <div class="plc-bus-track">
-          <div class="plc-bus-active"></div>
-        </div>
-      </div>
-
-      <div class="plc-fb-grid">
-        <div class="plc-fb-card is-energized">
-          <div class="plc-fb-head">PLC</div>
-          <div class="plc-fb-body">
-            <p>Progettazione e sviluppo di sistemi di automazione basati su hardware PLC per nuove installazioni o revamping completi di impianti industriali.</p>
-          </div>
-        </div>
-
-        <div class="plc-fb-card">
-          <div class="plc-fb-head">Software HMI &amp; SCADA</div>
-          <div class="plc-fb-body">
-            <p>Implementazione di applicazioni software dedicate alla supervisione dei flussi di lavoro, controllo dati e telecontrollo avanzato d'impianto.</p>
-          </div>
-        </div>
-
-        <div class="plc-fb-card">
-          <div class="plc-fb-head">Robotica Industriale</div>
-          <div class="plc-fb-body">
-            <p>Integrazione e sviluppo software per Robot antropomorfi e isole robotizzate destinate a ottimizzare i cicli di fabbrica complessi.</p>
-          </div>
-        </div>
-      </div>
+    <div class="horizontal-header">
+      <span class="badge-plc">// ARCHITETTURA E COMPETENZE</span>
+      <h2>SERVIZI & TECNOLOGIE</h2>
     </div>
-  </section>
 
-  <!-- NETWORK 2: LE NOSTRE TECNOLOGIE -->
-  <section id="tecnologie" class="plc-net-box" data-network="tech">
-    <div class="plc-net-header">
-      <span>▼ Network 2: LE NOSTRE TECNOLOGIE</span>
-    </div>
-    <div class="plc-net-comment">// Piattaforme hardware e software certificate supportate dal team tecnico</div>
-    
-    <div class="plc-circuit-area">
-      <div class="plc-rung-start">
-        <div class="plc-rail-dot"></div>
-        <div class="plc-bus-track">
-          <div class="plc-bus-active"></div>
-        </div>
+    <div class="horizontal-track" id="horizontal-track">
+      
+      <!-- 01 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">01 / 06</div>
+        <div class="slide-tag">SERVIZI</div>
+        <h3>PLC</h3>
+        <p>Progettazione e sviluppo di sistemi di automazione basati su hardware PLC per nuove installazioni o revamping completi di impianti industriali.</p>
+        <div class="slide-line"></div>
       </div>
 
-      <div class="plc-fb-grid">
-        <div class="plc-fb-card is-energized">
-          <div class="plc-fb-head">PLC &amp; Hardware</div>
-          <div class="plc-fb-body">
-            <p>Siemens, Omron, Schneider, Allen Bradley, Fanuc</p>
-          </div>
-        </div>
-
-        <div class="plc-fb-card">
-          <div class="plc-fb-head">SCADA / HMI</div>
-          <div class="plc-fb-body">
-            <p>Proficy iFix, Progea Movicon, Siemens WINCC</p>
-          </div>
-        </div>
-
-        <div class="plc-fb-card">
-          <div class="plc-fb-head">Robotica</div>
-          <div class="plc-fb-body">
-            <p>Denso, Adept / Omron, Kuka, Hyundai</p>
-          </div>
-        </div>
+      <!-- 02 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">02 / 06</div>
+        <div class="slide-tag">SERVIZI</div>
+        <h3>SOFTWARE HMI & SCADA</h3>
+        <p>Implementazione di applicazioni software dedicate alla supervisione dei flussi di lavoro, controllo dati e telecontrollo avanzato d'impianto.</p>
+        <div class="slide-line"></div>
       </div>
+
+      <!-- 03 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">03 / 06</div>
+        <div class="slide-tag">SERVIZI</div>
+        <h3>ROBOTICA INDUSTRIALE</h3>
+        <p>Integrazione e sviluppo software per Robot antropomorfi e isole robotizzate destinate a ottimizzare i cicli di fabbrica complessi.</p>
+        <div class="slide-line"></div>
+      </div>
+
+      <!-- 04 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">04 / 06</div>
+        <div class="slide-tag">TECNOLOGIE</div>
+        <h3>PLC & HARDWARE</h3>
+        <p>Piattaforme hardware certificate supportate dal team tecnico: <strong>Siemens, Omron, Schneider, Allen Bradley, Fanuc</strong>.</p>
+        <div class="slide-line"></div>
+      </div>
+
+      <!-- 05 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">05 / 06</div>
+        <div class="slide-tag">TECNOLOGIE</div>
+        <h3>SCADA / HMI</h3>
+        <p>Sistemi di interfaccia uomo-macchina e supervisione: <strong>Proficy iFix, Progea Movicon, Siemens WINCC</strong>.</p>
+        <div class="slide-line"></div>
+      </div>
+
+      <!-- 06 -->
+      <div class="ferrari-slide">
+        <div class="slide-number">06 / 06</div>
+        <div class="slide-tag">TECNOLOGIE</div>
+        <h3>ROBOTICA</h3>
+        <p>Programmazione e interfacciamento multi-brand: <strong>Denso, Adept / Omron, Kuka, Hyundai</strong>.</p>
+        <div class="slide-line"></div>
+      </div>
+
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<script>
-  document.querySelectorAll('.plc-net-box').forEach(network => {
-    const cards = network.querySelectorAll('.plc-fb-card');
-    const activeBus = network.querySelector('.plc-bus-active');
-    let currentIndex = 0;
-    let isHovered = false;
-
-    function activateCard(index) {
-      cards.forEach((card, i) => {
-        if (i === index) {
-          card.classList.add('is-energized');
-          // Calcola la posizione esatta al pixel fino allo stelo verticale della scheda
-          const exactWidth = card.offsetLeft + 27;
-          activeBus.style.width = exactWidth + 'px';
-        } else {
-          card.classList.remove('is-energized');
-        }
-      });
-    }
-
-    // Allinea subito all'avvio e al ridimensionamento finestra
-    activateCard(0);
-    window.addEventListener('resize', () => activateCard(currentIndex));
-
-    cards.forEach((card, idx) => {
-      card.addEventListener('mouseenter', () => {
-        isHovered = true;
-        currentIndex = idx;
-        activateCard(idx);
-      });
-      card.addEventListener('mouseleave', () => {
-        isHovered = false;
-      });
-    });
-
-    setInterval(() => {
-      if (!isHovered) {
-        currentIndex = (currentIndex + 1) % cards.length;
-        activateCard(currentIndex);
-      }
-    }, 3500);
-  });
-</script>
 
 
 
@@ -1552,7 +1409,154 @@
   .contact-name { font-size: 0.7rem; font-weight: bold; color: #fff; }
   .contact-num { font-size: 0.62rem; color: #94a3b8; }
   .call-badge { background: #00b050; color: #fff; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; }
-</style>
+
+    /* Sezione Scorrimento Orizzontale Stile Ferrari */
+#ferrari-horizontal-section {
+  position: relative;
+  height: 350vh;
+  background-color: #111111;
+  color: #ffffff;
+  margin-top: 40px;
+}
+
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.horizontal-header {
+  position: absolute;
+  top: 85px;
+  left: 8vw;
+  z-index: 10;
+}
+
+.badge-plc {
+  font-family: monospace;
+  color: #10b981;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.horizontal-header h2 {
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin: 6px 0 0 0;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.horizontal-track {
+  display: flex;
+  gap: 4vw;
+  padding: 0 8vw;
+  width: max-content;
+  will-change: transform;
+  margin-top: 60px;
+}
+
+.ferrari-slide {
+  width: 380px;
+  min-height: 320px;
+  background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.ferrari-slide:hover {
+  border-color: #10b981;
+  transform: translateY(-6px);
+}
+
+.slide-number {
+  font-family: monospace;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.slide-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #10b981;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.ferrari-slide h3 {
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  margin: 10px 0 18px 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ferrari-slide p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.ferrari-slide p strong {
+  color: #ffffff;
+}
+
+.slide-line {
+  width: 40px;
+  height: 2px;
+  background-color: #10b981;
+  margin-top: 30px;
+  transition: width 0.4s ease;
+}
+
+.ferrari-slide:hover .slide-line {
+  width: 100%;
+}
+
+/* Su smartphone torna verticale per comodità */
+@media (max-width: 768px) {
+  #ferrari-horizontal-section {
+    height: auto;
+    padding: 60px 20px;
+  }
+  .sticky-viewport {
+    position: relative;
+    height: auto;
+  }
+  .horizontal-header {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-bottom: 30px;
+  }
+  .horizontal-track {
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    gap: 20px;
+    margin-top: 0;
+    transform: none !important;
+  }
+  .ferrari-slide {
+    width: 100%;
+    min-height: auto;
+  }
+}
+       
+           
+           
+           
+           </style>
 
 <!-- COLONNA 1: POSIZIONE (Radar 250x235px) -->
 <div class="footer-col">
@@ -2146,6 +2150,28 @@ caricaArchivioProgetti();
         });
       }
     });
+  });
+</script>
+<script>
+  window.addEventListener('scroll', () => {
+    // Disattiva su smartphone dove le schede sono impilate in verticale
+    if (window.innerWidth <= 768) return;
+
+    const section = document.getElementById('ferrari-horizontal-section');
+    const track = document.getElementById('horizontal-track');
+    if (!section || !track) return;
+
+    const rect = section.getBoundingClientRect();
+    const scrollableDistance = section.offsetHeight - window.innerHeight;
+
+    // Calcola la percentuale di scorrimento dentro la sezione e muove il binario verso sinistra
+    if (rect.top <= 0 && Math.abs(rect.top) <= scrollableDistance) {
+      const progress = Math.abs(rect.top) / scrollableDistance;
+      const maxTranslate = track.scrollWidth - window.innerWidth + (window.innerWidth * 0.16);
+      track.style.transform = `translateX(-${progress * maxTranslate}px)`;
+    } else if (rect.top > 0) {
+      track.style.transform = `translateX(0px)`;
+    }
   });
 </script>
 
