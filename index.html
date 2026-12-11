@@ -1254,20 +1254,21 @@
     </div>
 
 <!-- Vetrina a scorrimento orizzontale stile Ferrari -->
-<section id="ferrari-horizontal-section">
+<!-- SEZIONE 1: SERVIZI (3 riquadri) -->
+<section id="servizi" class="ferrari-horizontal-section">
   <div class="sticky-viewport">
     
     <div class="horizontal-header">
-      <span class="badge-plc">// ARCHITETTURA E COMPETENZE</span>
-      <h2>SERVIZI & TECNOLOGIE</h2>
+      <span class="badge-plc">// SOLUZIONI CHIAVI IN MANO</span>
+      <h2>SERVIZI</h2>
     </div>
 
-    <div class="horizontal-track" id="horizontal-track">
+    <div class="horizontal-track">
       
       <!-- 01 -->
       <div class="ferrari-slide">
-        <div class="slide-number">01 / 06</div>
-        <div class="slide-tag">SERVIZI</div>
+        <div class="slide-number">01 / 03</div>
+        <div class="slide-tag">AUTOMAZIONE</div>
         <h3>PLC</h3>
         <p>Progettazione e sviluppo di sistemi di automazione basati su hardware PLC per nuove installazioni o revamping completi di impianti industriali.</p>
         <div class="slide-line"></div>
@@ -1275,8 +1276,8 @@
 
       <!-- 02 -->
       <div class="ferrari-slide">
-        <div class="slide-number">02 / 06</div>
-        <div class="slide-tag">SERVIZI</div>
+        <div class="slide-number">02 / 03</div>
+        <div class="slide-tag">SUPERVISIONE</div>
         <h3>SOFTWARE HMI & SCADA</h3>
         <p>Implementazione di applicazioni software dedicate alla supervisione dei flussi di lavoro, controllo dati e telecontrollo avanzato d'impianto.</p>
         <div class="slide-line"></div>
@@ -1284,35 +1285,50 @@
 
       <!-- 03 -->
       <div class="ferrari-slide">
-        <div class="slide-number">03 / 06</div>
-        <div class="slide-tag">SERVIZI</div>
+        <div class="slide-number">03 / 03</div>
+        <div class="slide-tag">MOVIMENTAZIONE</div>
         <h3>ROBOTICA INDUSTRIALE</h3>
         <p>Integrazione e sviluppo software per Robot antropomorfi e isole robotizzate destinate a ottimizzare i cicli di fabbrica complessi.</p>
         <div class="slide-line"></div>
       </div>
 
-      <!-- 04 -->
+    </div>
+  </div>
+</section>
+
+<!-- SEZIONE 2: TECNOLOGIE (3 riquadri) -->
+<section id="tecnologie" class="ferrari-horizontal-section section-alt">
+  <div class="sticky-viewport">
+    
+    <div class="horizontal-header">
+      <span class="badge-plc">// PIATTAFORME CERTIFICATE</span>
+      <h2>TECNOLOGIE</h2>
+    </div>
+
+    <div class="horizontal-track">
+      
+      <!-- 01 -->
       <div class="ferrari-slide">
-        <div class="slide-number">04 / 06</div>
-        <div class="slide-tag">TECNOLOGIE</div>
+        <div class="slide-number">01 / 03</div>
+        <div class="slide-tag">HARDWARE</div>
         <h3>PLC & HARDWARE</h3>
         <p>Piattaforme hardware certificate supportate dal team tecnico: <strong>Siemens, Omron, Schneider, Allen Bradley, Fanuc</strong>.</p>
         <div class="slide-line"></div>
       </div>
 
-      <!-- 05 -->
+      <!-- 02 -->
       <div class="ferrari-slide">
-        <div class="slide-number">05 / 06</div>
-        <div class="slide-tag">TECNOLOGIE</div>
+        <div class="slide-number">02 / 03</div>
+        <div class="slide-tag">INTERFACCE</div>
         <h3>SCADA / HMI</h3>
         <p>Sistemi di interfaccia uomo-macchina e supervisione: <strong>Proficy iFix, Progea Movicon, Siemens WINCC</strong>.</p>
         <div class="slide-line"></div>
       </div>
 
-      <!-- 06 -->
+      <!-- 03 -->
       <div class="ferrari-slide">
-        <div class="slide-number">06 / 06</div>
-        <div class="slide-tag">TECNOLOGIE</div>
+        <div class="slide-number">03 / 03</div>
+        <div class="slide-tag">MULTI-BRAND</div>
         <h3>ROBOTICA</h3>
         <p>Programmazione e interfacciamento multi-brand: <strong>Denso, Adept / Omron, Kuka, Hyundai</strong>.</p>
         <div class="slide-line"></div>
@@ -1321,6 +1337,7 @@
     </div>
   </div>
 </section>
+
 
 
 
@@ -1428,12 +1445,20 @@
   .call-badge { background: #00b050; color: #fff; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; }
 
     /* Sezione Scorrimento Orizzontale Stile Ferrari */
-#ferrari-horizontal-section {
+/* Sezioni Scorrimento Orizzontale Stile Ferrari */
+.ferrari-horizontal-section {
   position: relative;
-  height: 350vh;
+  height: 220vh; /* Perfetto per 3 schede per sezione */
   background-color: #111111;
   color: #ffffff;
   margin-top: 40px;
+}
+
+/* Leggero stacco cromatico per la seconda sezione (Tecnologie) */
+.ferrari-horizontal-section.section-alt {
+  background-color: #0b0f14;
+  margin-top: 0;
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .sticky-viewport {
@@ -1476,10 +1501,12 @@
   width: max-content;
   will-change: transform;
   margin-top: 60px;
+  perspective: none !important;
+  transform-style: flat !important;
 }
 
 .ferrari-slide {
-  width: 380px;
+  width: 420px; /* Leggermente più larghe per valorizzare i 3 blocchi */
   min-height: 320px;
   background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1487,12 +1514,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.3s ease;
+  transform: none !important;
+  perspective: none !important;
+  transform-style: flat !important;
 }
 
 .ferrari-slide:hover {
   border-color: #10b981;
-  transform: translateY(-6px);
 }
 
 .slide-number {
@@ -1540,9 +1569,9 @@
   width: 100%;
 }
 
-/* Su smartphone torna verticale per comodità */
+/* Su smartphone torna verticale */
 @media (max-width: 768px) {
-  #ferrari-horizontal-section {
+  .ferrari-horizontal-section {
     height: auto;
     padding: 60px 20px;
   }
@@ -1569,6 +1598,7 @@
     min-height: auto;
   }
 }
+
        
            
            
@@ -2094,26 +2124,26 @@ caricaArchivioProgetti();
 
 <script>
   window.addEventListener('scroll', () => {
-    // Disattiva su smartphone dove le schede sono impilate in verticale
     if (window.innerWidth <= 768) return;
 
-    const section = document.getElementById('ferrari-horizontal-section');
-    const track = document.getElementById('horizontal-track');
-    if (!section || !track) return;
+    document.querySelectorAll('.ferrari-horizontal-section').forEach(section => {
+      const track = section.querySelector('.horizontal-track');
+      if (!track) return;
 
-    const rect = section.getBoundingClientRect();
-    const scrollableDistance = section.offsetHeight - window.innerHeight;
+      const rect = section.getBoundingClientRect();
+      const scrollableDistance = section.offsetHeight - window.innerHeight;
 
-    // Calcola la percentuale di scorrimento dentro la sezione e muove il binario verso sinistra
-    if (rect.top <= 0 && Math.abs(rect.top) <= scrollableDistance) {
-      const progress = Math.abs(rect.top) / scrollableDistance;
-      const maxTranslate = track.scrollWidth - window.innerWidth + (window.innerWidth * 0.16);
-      track.style.transform = `translateX(-${progress * maxTranslate}px)`;
-    } else if (rect.top > 0) {
-      track.style.transform = `translateX(0px)`;
-    }
+      if (rect.top <= 0 && Math.abs(rect.top) <= scrollableDistance) {
+        const progress = Math.abs(rect.top) / scrollableDistance;
+        const maxTranslate = Math.max(0, track.scrollWidth - window.innerWidth + (window.innerWidth * 0.16));
+        track.style.transform = `translateX(-${progress * maxTranslate}px)`;
+      } else if (rect.top > 0) {
+        track.style.transform = `translateX(0px)`;
+      }
+    });
   });
 </script>
+
 
 <script>
   function chiudiPreloader() {
