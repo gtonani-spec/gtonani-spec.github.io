@@ -1312,62 +1312,63 @@
   </div>
 </section>
 
-<!-- SEZIONE 2: TECNOLOGIE (3 riquadri con foto) -->
-<section id="tecnologie" class="ferrari-horizontal-section section-alt">
-  <div class="sticky-viewport">
+<!-- SEZIONE 2: TECNOLOGIE (Verticale, una sotto l'altra allo scorrimento) -->
+<section id="tecnologie" class="tech-vertical-section">
+  <div class="tech-vertical-container">
     
-    <div class="horizontal-header">
+    <div class="tech-vertical-header ferrari-reveal">
       <span class="badge-plc">// PIATTAFORME CERTIFICATE</span>
       <h2>TECNOLOGIE</h2>
     </div>
 
-    <div class="horizontal-track">
+    <div class="tech-vertical-list">
       
       <!-- 01 -->
-      <div class="ferrari-slide">
-        <div class="slide-img-box">
-          <img src="https://unsplash.com" alt="Hardware PLC Industriale">
-          <span class="slide-number">01 / 03</span>
+      <div class="tech-row-card ferrari-reveal ferrari-delay-1">
+        <div class="tech-row-left">
+          <span class="tech-row-num">01</span>
+          <div>
+            <div class="slide-tag">HARDWARE</div>
+            <h3>PLC & HARDWARE</h3>
+          </div>
         </div>
-        <div class="slide-body">
-          <div class="slide-tag">HARDWARE</div>
-          <h3>PLC & HARDWARE</h3>
+        <div class="tech-row-right">
           <p>Piattaforme hardware certificate supportate dal team tecnico: <strong>Siemens, Omron, Schneider, Allen Bradley, Fanuc</strong>.</p>
-          <div class="slide-line"></div>
         </div>
       </div>
 
       <!-- 02 -->
-      <div class="ferrari-slide">
-        <div class="slide-img-box">
-          <img src="https://unsplash.com" alt="Pannelli Operatore HMI">
-          <span class="slide-number">02 / 03</span>
+      <div class="tech-row-card ferrari-reveal ferrari-delay-2">
+        <div class="tech-row-left">
+          <span class="tech-row-num">02</span>
+          <div>
+            <div class="slide-tag">INTERFACCE</div>
+            <h3>SCADA / HMI</h3>
+          </div>
         </div>
-        <div class="slide-body">
-          <div class="slide-tag">INTERFACCE</div>
-          <h3>SCADA / HMI</h3>
+        <div class="tech-row-right">
           <p>Sistemi di interfaccia uomo-macchina e supervisione: <strong>Proficy iFix, Progea Movicon, Siemens WINCC</strong>.</p>
-          <div class="slide-line"></div>
         </div>
       </div>
 
       <!-- 03 -->
-      <div class="ferrari-slide">
-        <div class="slide-img-box">
-          <img src="https://unsplash.com" alt="Braccio Robotico Multi-brand">
-          <span class="slide-number">03 / 03</span>
+      <div class="tech-row-card ferrari-reveal ferrari-delay-3">
+        <div class="tech-row-left">
+          <span class="tech-row-num">03</span>
+          <div>
+            <div class="slide-tag">MULTI-BRAND</div>
+            <h3>ROBOTICA</h3>
+          </div>
         </div>
-        <div class="slide-body">
-          <div class="slide-tag">MULTI-BRAND</div>
-          <h3>ROBOTICA</h3>
+        <div class="tech-row-right">
           <p>Programmazione e interfacciamento multi-brand: <strong>Denso, Adept / Omron, Kuka, Hyundai</strong>.</p>
-          <div class="slide-line"></div>
         </div>
       </div>
 
     </div>
   </div>
 </section>
+
 
 
 
@@ -1671,6 +1672,104 @@
   }
 }
 
+/* Sezione Tecnologie Verticale */
+.tech-vertical-section {
+  background-color: #0b0f14;
+  color: #ffffff;
+  padding: 100px 8vw;
+  border-top: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.tech-vertical-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.tech-vertical-header {
+  margin-bottom: 50px;
+}
+
+.tech-vertical-header h2 {
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin: 6px 0 0 0;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.tech-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Singola fascia orizzontale impilata in verticale */
+.tech-row-card {
+  background: linear-gradient(145deg, #161b22 0%, #0d1117 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #10b981;
+  padding: 35px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-row-card:hover {
+  transform: translateX(8px);
+  border-color: #10b981;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.tech-row-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-width: 320px;
+}
+
+.tech-row-num {
+  font-family: monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(16, 185, 129, 0.35);
+}
+
+.tech-row-left h3 {
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  margin: 4px 0 0 0;
+  color: #ffffff;
+}
+
+.tech-row-right {
+  flex: 1;
+}
+
+.tech-row-right p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.tech-row-right p strong {
+  color: #ffffff;
+}
+
+/* Su smartphone impila titolo sopra e descrizione sotto */
+@media (max-width: 768px) {
+  .tech-row-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+    gap: 15px;
+  }
+  .tech-row-left {
+    min-width: auto;
+  }
+}
        
            
            
