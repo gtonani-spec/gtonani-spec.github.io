@@ -2175,6 +2175,23 @@ caricaArchivioProgetti();
   });
 </script>
 
+<script>
+  function chiudiPreloader() {
+    const preloader = document.getElementById('automatech-preloader');
+    if (preloader && !preloader.classList.contains('fade-out')) {
+      preloader.classList.add('fade-out');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 750);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(chiudiPreloader, 1600);
+  });
+
+  setTimeout(chiudiPreloader, 2500);
+</script>
 
 
 
