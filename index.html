@@ -991,6 +991,11 @@
     </style>
 </head>
 <body>
+<div id="automatech-preloader">
+  <div class="preloader-content">
+    <img src="A_MInimal.png" alt="Automatech" class="robot-pulse">
+  </div>
+</div>
 
     <!-- Barra di navigazione con il tuo unico file LOGO AUTOMATECH.jpeg -->
         <nav>
@@ -1204,6 +1209,52 @@
   .plc-fb-body { padding: 22px 20px; background: #fff; flex: 1; display: flex; align-items: center; }
   .plc-fb-body p { font-size: 0.96rem; color: #475569; line-height: 1.6; margin: 0; }
   @media (max-width: 900px) { .plc-fb-grid { grid-template-columns: 1fr; } .plc-fb-card::before, .plc-fb-card::after, .plc-rung-start { display: none; } }
+
+
+/* Sfondo nero assoluto coordinato all'immagine */
+#automatech-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #080808; /* Stesso nero dello sfondo dell'immagine */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#automatech-preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Effetto lampeggio in stile Ferrari */
+.robot-pulse {
+  width: 220px; /* Regola la grandezza del braccio robotico */
+  height: auto;
+  mix-blend-mode: lighten; /* Fonde perfettamente il nero dell'immagine con lo sfondo */
+  animation: ferrariBlink 1.2s infinite ease-in-out;
+}
+
+@keyframes ferrariBlink {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.45)); /* Leggero bagliore verde PLC */
+  }
+}
+
+
+
+
 </style>
 
 <div class="plc-section-wrapper">
@@ -1909,6 +1960,14 @@ function chiudiPannelloSeFuori(e) {
 }
 
 caricaArchivioProgetti();
+</script>
+<script>
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('automatech-preloader');
+    setTimeout(() => {
+      preloader.classList.add('fade-out');
+    }, 1800); // Dura 1.8 secondi prima di aprire il sito
+  });
 </script>
 
 
