@@ -1050,6 +1050,23 @@
 .ferrari-3d-card:hover::after {
   opacity: 1;
 }
+/* Effetto lampeggio logo in stile Ferrari */
+.robot-pulse {
+  animation: ferrariBlink 1.3s infinite ease-in-out;
+  filter: contrast(150%);
+  mix-blend-mode: lighten;
+}
+
+@keyframes ferrariBlink {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
 
     </style>
 </head>
