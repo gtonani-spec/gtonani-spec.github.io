@@ -1538,12 +1538,15 @@
 }
 
 /* Singola scheda allargata per garantire lo scorrimento anche su monitor grandi */
+/* Scheda panoramica grande: Testo a sinistra + Immagine grande a destra */
 .ferrari-slide {
-  width: 560px; /* Larghezza ideale: fa uscire la 3ª scheda dal bordo destro attivando lo scroll */
+  width: 82vw; /* Occupa l'82% dello schermo: garantisce sempre lo scorrimento! */
+  max-width: 1150px;
+  height: 440px;
   background: linear-gradient(145deg, #18181b 0%, #09090b 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  flex-direction: column;
+  flex-direction: row-reverse; /* Mette l'immagine a DESTRA e il testo a SINISTRA */
   overflow: hidden;
   transition: border-color 0.3s ease;
   transform: none !important;
@@ -1553,21 +1556,21 @@
   border-color: #10b981;
 }
 
-/* Riquadro immagine superiore con effetto zoom al passaggio del mouse */
+/* Immagine grande a destra (occupa il 55% della scheda) */
 .slide-img-box {
   position: relative;
-  width: 100%;
-  height: 210px;
+  width: 55%;
+  height: 100%;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .slide-img-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.85) contrast(1.05);
-  transition: transform 0.6s ease, filter 0.4s ease;
+  filter: brightness(0.9) contrast(1.05);
+  transition: transform 0.7s ease, filter 0.4s ease;
 }
 
 .ferrari-slide:hover .slide-img-box img {
@@ -1577,45 +1580,46 @@
 
 .slide-number {
   position: absolute;
-  top: 14px;
-  right: 16px;
+  top: 20px;
+  right: 22px;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 4px;
   font-family: monospace;
-  font-size: 13px;
+  font-size: 14px;
   color: #10b981;
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
-/* Parte testuale inferiore */
+/* Testo grande a sinistra (occupa il 45% della scheda) */
 .slide-body {
-  padding: 28px 32px 32px 32px;
+  width: 45%;
+  padding: 45px 50px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   flex: 1;
 }
 
 .slide-tag {
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
   color: #10b981;
   font-weight: 700;
 }
 
 .ferrari-slide h3 {
-  font-size: 21px;
+  font-size: 28px;
   letter-spacing: 1.5px;
-  margin: 8px 0 14px 0;
+  margin: 12px 0 20px 0;
   color: #ffffff;
   font-weight: 700;
 }
 
 .ferrari-slide p {
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.75;
   color: #a1a1aa;
   margin: 0;
 }
@@ -1625,10 +1629,10 @@
 }
 
 .slide-line {
-  width: 40px;
+  width: 50px;
   height: 2px;
   background-color: #10b981;
-  margin-top: 24px;
+  margin-top: 32px;
   transition: width 0.4s ease;
 }
 
