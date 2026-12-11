@@ -1913,7 +1913,95 @@ header + div + div [class*="hmi"] {
   }
 }
 
-       
+ /* Copertina a tutto schermo sotto la navbar (alta ~130px) */
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 130px) !important;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mantiene l'immagine Slogan.png intera senza mai tagliare la 'A' robotica */
+.hero-banner-img {
+  width: 90% !important;
+  max-width: 1200px !important;
+  height: auto !important;
+  max-height: 75% !important;
+  object-fit: contain !important;
+  padding: 0 20px !important;
+  box-sizing: border-box !important;
+  z-index: 2;
+}
+/* Sfondo esterno scuro a tutta larghezza per la sezione Chi Siamo */
+#chi-siamo {
+  width: 100% !important;
+  max-width: 100% !important;
+  background-color: #141416 !important;
+  padding: 90px 8vw !important;
+  border-top: 1px solid rgba(16, 185, 129, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0 !important;
+}
+
+/* Riquadro interno in grigio carbone con bordo verde PLC a sinistra */
+.chi-siamo-box {
+  max-width: 1250px !important;
+  margin: 0 auto !important;
+  background: linear-gradient(145deg, #1b1b1f 0%, #0e0e10 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 4px solid #10b981 !important;
+  border-radius: 12px !important;
+  padding: 55px 60px !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 60px !important;
+}
+
+/* Testo descrittivo grande, nitido e ben distanziato */
+.chi-siamo-text {
+  flex: 1 !important;
+  max-width: 680px !important;
+}
+
+.chi-siamo-text p {
+  color: #cbd5e1 !important;
+  font-size: 18px !important;
+  line-height: 1.75 !important;
+  margin-bottom: 18px !important;
+}
+
+.chi-siamo-text p strong {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Valorizza la stazione interattiva HMI + Chiavetta USB a destra */
+.hmi-usb-station {
+  transform: scale(1.15) !important;
+  transform-origin: right center !important;
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.2)) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Adattamento automatico su smartphone e tablet */
+@media (max-width: 950px) {
+  .chi-siamo-box {
+    flex-direction: column !important;
+    padding: 35px 25px !important;
+    gap: 45px !important;
+  }
+  .hmi-usb-station {
+    transform: scale(1) !important;
+    transform-origin: center !important;
+  }
+}
+      
            
            
            
