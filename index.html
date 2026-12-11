@@ -1067,6 +1067,33 @@
     transform: scale(1.02);
   }
 }
+/* Fa occupare tutto lo schermo (sotto l'header) all'illustrazione con scritta AUTOMAZIONE */
+header + section,
+header + div,
+.hero,
+.hero-section,
+.banner {
+  width: 100%;
+  height: calc(100vh - 75px) !important; /* Occupa il 100% dello schermo visibile sotto l'header */
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Adatta perfettamente l'immagine o il canvas interno allo spazio a tutto schermo */
+header + section img,
+header + div img,
+.hero img,
+.hero-section img,
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
     </style>
 </head>
