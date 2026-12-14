@@ -24,16 +24,15 @@
     ]
   },
   {
-    "codice": "PRJ-04 // AUTOMAZIONE",
-    "titolo": "Non ancora aggiunto",
+    "codice": "Linea automatica",
+    "titolo": "Linea imballo profili",
     "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
-    "media": "videoTest.mp4",
+    "media": "Robotech.mp4",
     "tipoMedia": "video",
-    "aggiornatoIl": 1795440694557,
+    "aggiornatoIl": 1797275843386,
     "blocchi": [],
     "tecnologie": [
-      "Automazione",
-      "PLC"
+      "PLC/HMI/Motion Siemens"
     ]
   },
   {
