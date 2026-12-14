@@ -26,10 +26,10 @@
   {
     "codice": "Linea automatica",
     "titolo": "Linea imballo profili",
-    "descrizione": "Intervento di automazione industriale realizzato da Automatech.",
+    "descrizione": "Intervento di automazione industriale integrato da Automatech.",
     "media": "Robotech.mp4",
     "tipoMedia": "video",
-    "aggiornatoIl": 1797275843386,
+    "aggiornatoIl": 1797275932302,
     "blocchi": [],
     "tecnologie": [
       "PLC/HMI/Motion Siemens"
