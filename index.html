@@ -1230,6 +1230,55 @@ body {
 .chi-siamo-text p {
   max-width: 100% !important;
 }
+/* Rimuove la vecchia grafica a circuito sopra/sotto le voci di menu */
+nav a::before,
+nav a::after,
+.nav-links a::before,
+.nav-links a::after {
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Stile tipografico pulito e spaziato in stile luxury tech */
+nav a,
+.nav-links a {
+  position: relative !important;
+  padding: 10px 4px !important;
+  margin: 0 18px !important;
+  letter-spacing: 2.5px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  text-transform: uppercase !important;
+  transition: color 0.3s ease !important;
+  background: transparent !important;
+}
+
+/* Al passaggio del mouse, il testo si illumina in verde smeraldo sobrio */
+nav a:hover,
+.nav-links a:hover {
+  color: #10b981 !important;
+}
+
+/* Crea una sottile linea laser che parte dal centro e si allarga al passaggio del mouse */
+nav a::after,
+.nav-links a::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 0% !important;
+  height: 2px !important;
+  background-color: #10b981 !important;
+  transform: translateX(-50%) !important;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  display: block !important;
+}
+
+nav a:hover::after,
+.nav-links a:hover::after {
+  width: 100% !important;
+}
 
     </style>
 </head>
